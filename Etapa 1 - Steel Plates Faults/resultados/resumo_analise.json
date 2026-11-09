@@ -1,0 +1,78 @@
+{
+  "n_registros": 1941,
+  "n_preditores": 27,
+  "n_colunas_original": 34,
+  "ausentes_total": 0,
+  "duplicatas_completas_excedentes": 0,
+  "preditores_repetidos_excedentes": 0,
+  "grupos_preditores_classes_conflitantes": 0,
+  "atributos_constantes": [],
+  "colunas_identicas": [],
+  "classes": [
+    {
+      "classe": "Other_Faults",
+      "quantidade": 673,
+      "percentual": 34.672849046883044
+    },
+    {
+      "classe": "Bumps",
+      "quantidade": 402,
+      "percentual": 20.71097372488408
+    },
+    {
+      "classe": "K_Scratch",
+      "quantidade": 391,
+      "percentual": 20.14425553838228
+    },
+    {
+      "classe": "Z_Scratch",
+      "quantidade": 190,
+      "percentual": 9.788768675940238
+    },
+    {
+      "classe": "Pastry",
+      "quantidade": 158,
+      "percentual": 8.140133951571354
+    },
+    {
+      "classe": "Stains",
+      "quantidade": 72,
+      "percentual": 3.7094281298299845
+    },
+    {
+      "classe": "Dirtiness",
+      "quantidade": 55,
+      "percentual": 2.833590932509016
+    }
+  ],
+  "razao_maior_menor_classe": 12.236363636363636,
+  "pares_abs_r_ge_095": [
+    {
+      "atributo_1": "TypeOfSteel_A300",
+      "atributo_2": "TypeOfSteel_A400",
+      "r_pearson": -0.9999999999999999
+    },
+    {
+      "atributo_1": "Y_Minimum",
+      "atributo_2": "Y_Maximum",
+      "r_pearson": 0.9999999727104758
+    },
+    {
+      "atributo_1": "X_Minimum",
+      "atributo_2": "X_Maximum",
+      "r_pearson": 0.9883135382418737
+    },
+    {
+      "atributo_1": "Pixels_Areas",
+      "atributo_2": "Sum_of_Luminosity",
+      "r_pearson": 0.9789516167596541
+    },
+    {
+      "atributo_1": "Pixels_Areas",
+      "atributo_2": "X_Perimeter",
+      "r_pearson": 0.9666440704235097
+    }
+  ],
+  "sha256_csv": "883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de",
+  "todas_linhas_com_um_unico_alvo": true
+}
