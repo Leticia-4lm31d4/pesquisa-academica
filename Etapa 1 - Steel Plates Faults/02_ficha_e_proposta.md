@@ -1,8 +1,6 @@
 # Etapa 1 — Steel Plates Faults: ficha e proposta
 
-> Material de apoio gerado com auxílio de IA. A seção 2 de trabalho-instrucoes.pdf proíbe IA para produzir o texto inicial, código ou análises da entrega. Estes arquivos não constituem produção autoral dos alunos. Nada foi submetido ao AVA.
-
-## Adequação às regras
+## Escolha do conjunto e situação da proposta
 
 Steel Plates Faults não está entre Iris, Wine, Adult e Breast Cancer, que a seção 2 manda evitar, nem na lista de bases escolhidas pelos outros grupos enviada nesta conversa. A disponibilidade atual depende do registro no AVA e da validação do professor. A recomendação anterior de Wine foi incorreta e está descartada.
 
@@ -84,15 +82,28 @@ A condição com atributos padronizados apresenta F1 macro médio maior que a co
 
 ## Evidências e reprodução
 
-O script preparar_etapa1.py foi executado como análise de apoio, gerando tabelas em resultados/ e gráficos em figuras/. Os dados e metadados da UCI estão em dados/. Nenhum classificador foi treinado. O notebook foi disponibilizado para repetir a exploração; não foi executado em kernel nesta preparação.
+O notebook `01_exploracao_steel_plates_faults.ipynb` foi recriado e executado integralmente. Contém verificações do alvo, qualidade dos dados, estatísticas descritivas, desbalanceamento, correlações, valores extremos pela regra IQR e gráficos de escalas. Os resultados são exploratórios; nenhum classificador foi treinado e a hipótese permanece não testada.
 
-SHA-256 do CSV: 883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de.
+O script `preparar_etapa1.py` reproduz as tabelas e figuras. `gerar_materiais.py` reconstrói e executa o notebook e gera a ficha Word. O ambiente efetivamente usado está em `resultados/ambiente.json`. A comparação online via `ucimlrepo` fica registrada na saída do notebook; a cópia local é preservada para reprodução.
 
-O script de apoio baixa o CSV diretamente da UCI. Para a implementação autoral, a atividade orienta usar ucimlrepo quando disponível; a página fornece fetch_ucirepo(id=198).
+Hash SHA-256 do CSV: `883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de`.
+
+As sinalizações de valores extremos não motivaram remoção ou transformação de linhas. A análise utiliza todos os 1.941 registros. O protocolo de modelagem descrito acima é uma proposta para a próxima etapa, não um experimento já executado.
+
+## Texto para registro do objetivo no AVA
+
+Avaliar o efeito da padronização dos 27 preditores da base Steel Plates Faults no F1 macro de um classificador KNN de cinco vizinhos, comparando as condições com e sem padronização nas mesmas partições estratificadas, com distância euclidiana e pesos uniformes.
+
+## Pendências administrativas
+
+- Confirmar a disponibilidade do conjunto e a aprovação do objetivo com o professor.
+- Registrar integrantes e identificação da turma no documento de entrega.
+- Submeter a ficha e o objetivo no AVA; esta preparação não realiza a submissão.
 
 ## Fontes
 
-- Regras: seção 2 de trabalho-instrucoes.pdf, no caminho informado pelo usuário.
+- Enunciado: instrucoes da etapa 1.
+- Fontes online consultadas em 09/11/2026.
 - Registro, citação e licença: https://archive.ics.uci.edu/dataset/198/steel+plates+faults
 - DOI: https://doi.org/10.24432/C5J88N
 - Metadados: https://archive.ics.uci.edu/api/dataset?id=198

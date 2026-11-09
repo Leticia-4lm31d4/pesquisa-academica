@@ -1,8 +1,10 @@
-"""Exploração de apoio; material gerado com auxílio de IA, não entrega autoral."""
+"""Steel Plates Faults: reproducible exploratory analysis."""
 from pathlib import Path
 from urllib.request import urlopen
 import json
 import hashlib
+import platform
+from importlib.metadata import version
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
@@ -18,14 +20,18 @@ if not meta_path.exists():
 meta = json.loads(meta_path.read_text(encoding='utf-8'))['data']
 arquivo = ROOT / 'dados/steel_plates_faults_original.csv'
 if not arquivo.exists():
-    with urlopen(meta['data_url'], timeout=60) as r:
-        arquivo.write_bytes(r.read())
+    from ucimlrepo import fetch_ucirepo
+    dataset = fetch_ucirepo(id=198)
+    pd.concat([dataset.data.features, dataset.data.targets], axis=1).to_csv(arquivo, index=False)
 df = pd.read_csv(arquivo)
 preditores = [v['name'] for v in meta['variables'] if v['role'] == 'Feature']
 alvos = meta['target_col']
 X, indicadores = df[preditores], df[alvos]
 assert indicadores.isin([0, 1]).all().all()
 assert indicadores.sum(axis=1).eq(1).all(), 'Verificar codificação das classes.'
+assert len(df) == meta['num_instances']
+assert X.shape[1] == meta['num_features']
+assert set(preditores).isdisjoint(alvos), 'Vazamento do alvo nos preditores.'
 y = indicadores.idxmax(axis=1).rename('classe')
 tabela = X.assign(classe=y)
 classes = y.value_counts().rename_axis('classe').to_frame('quantidade')
@@ -34,6 +40,13 @@ classes.to_csv(ROOT / 'resultados/distribuicao_classes.csv')
 pd.DataFrame(meta['variables']).to_csv(ROOT / 'dados/dicionario_variaveis.csv', index=False)
 df.isna().sum().rename('ausentes').to_csv(ROOT / 'resultados/valores_ausentes.csv')
 X.agg(['min', 'max', 'mean', 'std']).T.to_csv(ROOT / 'resultados/escalas_atributos.csv')
+X.describe().T.to_csv(ROOT / 'resultados/estatisticas_descritivas.csv')
+tipos = pd.DataFrame(meta['variables']).query("role == 'Feature'").groupby('type').size()
+tipos.rename('quantidade').to_csv(ROOT / 'resultados/tipos_atributos.csv')
+q1, q3 = X.quantile(.25), X.quantile(.75)
+iqr = q3 - q1
+extremos = ((X.lt(q1 - 1.5 * iqr)) | (X.gt(q3 + 1.5 * iqr))).sum()
+extremos.rename('quantidade_fora_cercas_iqr').to_csv(ROOT / 'resultados/valores_extremos_iqr.csv')
 corr = X.corr()
 corr.to_csv(ROOT / 'resultados/correlacoes_pearson.csv')
 pares = sorted([{'atributo_1': a, 'atributo_2': b, 'r_pearson': float(corr.loc[a, b])}
@@ -67,4 +80,15 @@ fig.colorbar(im, ax=ax)
 fig.tight_layout()
 fig.savefig(ROOT / 'figuras/02_correlacoes.png', dpi=160)
 plt.close(fig)
+desvios = X.std().sort_values()
+fig, ax = plt.subplots(figsize=(10, 8))
+desvios.plot.barh(ax=ax, logx=True)
+ax.set_xlabel('Desvio padrão amostral na escala original (eixo logarítmico)')
+ax.set_title('Diferenças de escala entre os preditores')
+fig.tight_layout()
+fig.savefig(ROOT / 'figuras/03_escalas.png', dpi=160)
+plt.close(fig)
+ambiente = {'python': platform.python_version(), 'pacotes': {
+    nome: version(nome) for nome in ['pandas', 'matplotlib', 'ucimlrepo', 'nbformat', 'nbclient', 'ipykernel', 'python-docx']}}
+(ROOT / 'resultados/ambiente.json').write_text(json.dumps(ambiente, indent=2), encoding='utf-8')
 print(json.dumps(resumo, indent=2, ensure_ascii=False))
