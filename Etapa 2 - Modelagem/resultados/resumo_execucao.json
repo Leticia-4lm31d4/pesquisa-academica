@@ -1,0 +1,66 @@
+{
+  "sha256_csv": "883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de",
+  "desenvolvimento": [
+    {
+      "condicao": "sem_padronizacao",
+      "f1_macro_media": 0.3323854902687177,
+      "f1_macro_variancia": 0.0007884245603334798,
+      "f1_macro_desvio_padrao": 0.028078898844746028,
+      "acuracia_media": 0.4747407945233897,
+      "n_avaliacoes": 25
+    },
+    {
+      "condicao": "com_padronizacao",
+      "f1_macro_media": 0.7454642933368005,
+      "f1_macro_variancia": 0.0008394916561790225,
+      "f1_macro_desvio_padrao": 0.02897398240109603,
+      "acuracia_media": 0.7310494761954154,
+      "n_avaliacoes": 25
+    }
+  ],
+  "delta_cv_medio": 0.4130788030680827,
+  "delta_teste_final": 0.4326001336673815,
+  "teste_final": [
+    {
+      "condicao": "sem_padronizacao",
+      "n_treino": 1552,
+      "n_teste": 389,
+      "f1_macro": 0.30897322985627607,
+      "acuracia": 0.4498714652956298
+    },
+    {
+      "condicao": "com_padronizacao",
+      "n_treino": 1552,
+      "n_teste": 389,
+      "f1_macro": 0.7415733635236575,
+      "acuracia": 0.7275064267352185
+    }
+  ],
+  "estatistica_suplementar": {
+    "status": "analise exploratoria suplementar; validar com professor",
+    "metodo": "t corrigido de Nadeau-Bengio (aproximado)",
+    "alternativa": "bilateral",
+    "alpha": 0.05,
+    "n_pares": 25,
+    "graus_liberdade": 24,
+    "delta_medio": 0.4130788030680827,
+    "variancia_deltas_ddof1": 0.001690550881612793,
+    "razao_validacao_treino_media": 0.25000019463810935,
+    "erro_padrao_corrigido": 0.022141817556680782,
+    "t": 18.656047635233346,
+    "p_bilateral": 8.629635828427261e-16,
+    "ic95_aproximado": [
+      0.3673803376610192,
+      0.4587772684751462
+    ],
+    "particoes_delta_positivo": 25,
+    "particoes_delta_negativo": 0,
+    "particoes_empate": 0
+  },
+  "verificacoes": {
+    "particoes_sem_intersecao": true,
+    "mesmas_particoes_nas_condicoes": true,
+    "padronizacao_ajustada_so_no_treino": true,
+    "metricas_recalculadas_das_predicoes": true
+  }
+}

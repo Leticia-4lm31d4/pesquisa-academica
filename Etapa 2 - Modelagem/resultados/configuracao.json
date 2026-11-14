@@ -1,0 +1,68 @@
+{
+  "semente": 42,
+  "teste_fracao": 0.2,
+  "n_splits": 5,
+  "n_repeats": 5,
+  "knn": {
+    "algorithm": "brute",
+    "leaf_size": 30,
+    "metric": "euclidean",
+    "metric_params": null,
+    "n_jobs": 1,
+    "n_neighbors": 5,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "preditores": [
+    "X_Minimum",
+    "X_Maximum",
+    "Y_Minimum",
+    "Y_Maximum",
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity",
+    "Maximum_of_Luminosity",
+    "Length_of_Conveyer",
+    "TypeOfSteel_A300",
+    "TypeOfSteel_A400",
+    "Steel_Plate_Thickness",
+    "Edges_Index",
+    "Empty_Index",
+    "Square_Index",
+    "Outside_X_Index",
+    "Edges_X_Index",
+    "Edges_Y_Index",
+    "Outside_Global_Index",
+    "LogOfAreas",
+    "Log_X_Index",
+    "Log_Y_Index",
+    "Orientation_Index",
+    "Luminosity_Index",
+    "SigmoidOfAreas",
+    "Minimum_of_Luminosity"
+  ],
+  "classes": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scratch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ],
+  "standard_scaler": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "zero_division": 0,
+  "variancia_ddof": 1,
+  "threads": 1,
+  "estatistica_suplementar": {
+    "metodo": "t corrigido de Nadeau-Bengio, aproximado",
+    "alternativa": "bilateral",
+    "alpha": 0.05,
+    "status": "exploratoria; validar com professor; nao pre-registrada"
+  }
+}

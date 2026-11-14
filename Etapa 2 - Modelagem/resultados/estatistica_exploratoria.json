@@ -1,0 +1,21 @@
+{
+  "status": "analise exploratoria suplementar; validar com professor",
+  "metodo": "t corrigido de Nadeau-Bengio (aproximado)",
+  "alternativa": "bilateral",
+  "alpha": 0.05,
+  "n_pares": 25,
+  "graus_liberdade": 24,
+  "delta_medio": 0.4130788030680827,
+  "variancia_deltas_ddof1": 0.001690550881612793,
+  "razao_validacao_treino_media": 0.25000019463810935,
+  "erro_padrao_corrigido": 0.022141817556680782,
+  "t": 18.656047635233346,
+  "p_bilateral": 8.629635828427261e-16,
+  "ic95_aproximado": [
+    0.3673803376610192,
+    0.4587772684751462
+  ],
+  "particoes_delta_positivo": 25,
+  "particoes_delta_negativo": 0,
+  "particoes_empate": 0
+}

@@ -1,0 +1,8 @@
+real_predita,Pastry,Z_Scratch,K_Scratch,Stains,Dirtiness,Bumps,Other_Faults
+Pastry,12,1,0,0,0,11,8
+Z_Scratch,0,34,1,0,0,0,3
+K_Scratch,0,0,75,0,0,1,2
+Stains,0,0,0,12,0,1,1
+Dirtiness,0,0,0,0,9,1,1
+Bumps,3,1,0,1,0,58,18
+Other_Faults,7,7,2,3,1,32,83
