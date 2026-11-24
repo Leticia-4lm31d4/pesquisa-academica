@@ -1,17 +1,36 @@
-# Pesquisa Acadêmica
+# Classificação de defeitos em chapas de aço
 
-Materiais da pesquisa acadêmica sobre a base Steel Plates Faults.
+Pesquisa do Grupo L sobre o efeito da padronização Z-score dos 27 atributos da base Steel Plates Faults no F1 macro de um KNN com cinco vizinhos, distância euclidiana e pesos uniformes.
 
-## Etapa 1
+## Implementação
 
-O objetivo proposto é avaliar o efeito da padronização dos atributos por média e desvio padrão no desempenho de um classificador KNN de cinco vizinhos para as sete classes da base, comparando o F1 macro com e sem padronização sob as mesmas divisões estratificadas de treino e teste.
+O [notebook principal](grupo_l_efeito_padronizacao_knn_steel_plates.ipynb) reúne exploração, preparação dos dados, comparação dos modelos, análise estatística, gráficos e auditoria independente das predições. Substitui os dois notebooks anteriores e os scripts de geração e auditoria do experimento.
 
-Os documentos, dados, notebook e resultados exploratórios estão na pasta [Etapa 1 - Steel Plates Faults](<Etapa 1 - Steel Plates Faults/>). Consulte o [LEIA-ME da etapa](<Etapa 1 - Steel Plates Faults/LEIA-ME.md>) para instruções de reprodução e observações sobre os materiais.
+Com Python 3.10, instale as dependências na raiz do projeto:
 
-## Etapa 2 — Modelagem
+```powershell
+python -m pip install -r requirements.txt
+```
 
-A comparação do KNN com e sem padronização está em [Etapa 2 - Modelagem](<Etapa 2 - Modelagem/>). O [LEIA-ME](<Etapa 2 - Modelagem/LEIA-ME.md>) descreve a execução, o protocolo e as limitações. Consulte o notebook e `RESULTADOS.md` dessa pasta para as medições. A etapa 1 permanece como registro da exploração e do planejamento original. A implementação foi produzida com assistência de IA e requer revisão pelos integrantes conforme as regras da disciplina.
+Abra `grupo_l_efeito_padronizacao_knn_steel_plates.ipynb` no VS Code ou Jupyter, selecione esse ambiente como kernel e execute todas as células em ordem. A execução usa o CSV e os metadados locais, sem internet, e atualiza tabelas, figuras e registros de ambiente em `resultados/` e `figuras/`. Não é necessário executar scripts auxiliares. O notebook também localiza a raiz quando iniciado em uma subpasta do projeto.
 
-## Etapa 3
+## Organização
 
-A pasta [Etapa 3 - Artigo](<Etapa 3 - Artigo/>) contém as regras conferidas no enunciado, um esqueleto com perguntas orientadoras e uma lista de verificação. Consulte o [LEIA-ME da etapa](<Etapa 3 - Artigo/LEIA-ME.md>). A redação inicial deve ser feita pelos integrantes diretamente no Google Docs; estes materiais são apoio organizacional, não texto do artigo.
+- `grupo_l_efeito_padronizacao_knn_steel_plates.ipynb`: implementação completa e resultados executados.
+- `requirements.txt`: dependências da implementação.
+- `dados/`: CSV original, metadados da UCI e dicionário de variáveis.
+- `resultados/`: partições, predições, métricas, estatística e relatório `RESULTADOS.md`.
+- `resultados/exploracao/`: tabelas e registro de ambiente da análise exploratória.
+- `figuras/`: todos os gráficos da exploração e da comparação dos modelos.
+
+## Protocolo e resultados
+
+O protocolo utiliza 1.552 registros de desenvolvimento e 389 de teste, com estratificação e semente 42. No desenvolvimento, são realizadas cinco partições e cinco repetições, iguais nas duas condições. O padronizador é ajustado somente no treino de cada avaliação. Não há busca de hiperparâmetros, SMOTE, seleção de atributos ou remoção de registros.
+
+O F1 macro médio na validação é 0,332385 sem padronização e 0,745464 com padronização. No teste, os valores são 0,308973 e 0,741573. A análise suplementar utiliza o teste t corrigido aproximado de Nadeau e Bengio. Os escores da validação não são independentes. O teste já foi consultado: sua reprodução não fornece uma nova avaliação externa.
+
+A auditoria ao final verifica os 50 escores de validação e as 389 predições de cada condição no teste por distâncias e votação independentes. Os resultados não demonstram redução do efeito do desbalanceamento ou transferência para novas fábricas.
+
+Fonte: Buscema, Terzi e Tastle (2010), [Steel Plates Faults, UCI 198](https://doi.org/10.24432/C5J88N), licença CC BY 4.0.
+
+A implementação e os materiais de apoio foram elaborados com assistência de IA; os integrantes devem conferir sua compreensão e as regras de autoria da disciplina.

@@ -25,7 +25,7 @@ Diferença no teste final: 0.432600 (43.26 pontos percentuais).
 
 Teste t corrigido aproximado, bilateral: t=18.656048; gl=24; p=8.62964e-16.
 IC aproximado de 95% da diferença média: [0.367380, 0.458777].
-A escolha do teste permanece sujeita à validação com o professor. A correção não torna os folds independentes.
+O teste integra a análise suplementar exploratória adotada. A correção não torna os folds independentes.
 
 ## Limites e rastreabilidade
 
@@ -34,6 +34,5 @@ A escolha do teste permanece sujeita à validação com o professor. A correçã
 - A unidade é um registro da base; não há identificação suficiente de lotes ou chapas para avaliar transferência industrial.
 - Os 25 escores são dependentes; variância é dispersão descritiva entre partições.
 - Não foi estimado intervalo de confiança para o único teste final.
-- Implementação com assistência de IA; revisar autoria e regras da disciplina antes de utilizar na entrega.
 - Versões em resultados/ambiente.json; partições em resultados/particoes.json; métricas e predições em CSV.
 - SHA-256 do CSV: 883ed09b2a46fcde7144dd173092c645aacb45499dea703d00228d3ddc3c60de.

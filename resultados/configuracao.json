@@ -63,6 +63,6 @@
     "metodo": "t corrigido de Nadeau-Bengio, aproximado",
     "alternativa": "bilateral",
     "alpha": 0.05,
-    "status": "exploratoria; validar com professor; nao pre-registrada"
+    "status": "exploratoria; nao pre-registrada"
   }
 }
