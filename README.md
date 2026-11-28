@@ -33,7 +33,7 @@ A instalação dos pacotes precisa de internet. Depois disso, o notebook usa os 
 
 ## Dependências
 
-O [requirements.txt](requirements.txt) continua necessário para preparar o ambiente. As versões estão fixadas para reproduzir o ambiente em que o notebook foi validado; não representam necessariamente os lançamentos mais recentes. O arquivo inclui as bibliotecas de análise, o IPython usado para exibir tabelas e imagens e as ferramentas de execução e registro do ambiente.
+O [requirements.txt](requirements.txt) é necessário para preparar o ambiente. As versões estão fixadas para reproduzir o ambiente em que o notebook foi validado; não representam necessariamente os lançamentos mais recentes. O arquivo inclui as bibliotecas de análise, o IPython usado para exibir tabelas e imagens e as ferramentas de execução e registro do ambiente.
 
 Use um ambiente virtual para evitar conflitos com bibliotecas de outros projetos. Atualizar os pacotes ou a versão do Python exige executar novamente o notebook e conferir as métricas e as predições.
 
