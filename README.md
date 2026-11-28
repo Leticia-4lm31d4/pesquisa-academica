@@ -63,6 +63,6 @@ Como as divisões de treino se sobrepõem, os 25 escores de validação não sã
 
 Ao final, uma conferência independente recalcula os 50 escores de validação a partir das predições e verifica as 389 predições de teste de cada modelo por cálculo de distâncias e votação.
 
-## Fonte dos dados e elaboração
+## Fonte dos dados
 
 Fonte: Buscema, Terzi e Tastle (2010), [Steel Plates Faults, UCI 198](https://doi.org/10.24432/C5J88N), licença CC BY 4.0.
