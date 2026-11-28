@@ -66,5 +66,3 @@ Ao final, uma conferência independente recalcula os 50 escores de validação a
 ## Fonte dos dados e elaboração
 
 Fonte: Buscema, Terzi e Tastle (2010), [Steel Plates Faults, UCI 198](https://doi.org/10.24432/C5J88N), licença CC BY 4.0.
-
-A implementação e os materiais de apoio foram elaborados com assistência de IA. Cabe aos integrantes revisar o conteúdo, compreender as escolhas do experimento e observar as regras de autoria da disciplina.
